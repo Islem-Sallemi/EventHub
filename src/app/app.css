@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  min-height: calc(100vh - 174px);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  color: #777b89;
+  font-size: 0.82rem;
+}
+
+.site-footer span:first-child {
+  color: #25283a;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    flex-direction: column;
+    padding: 1.5rem 1.25rem;
+  }
+}
