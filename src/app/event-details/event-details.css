@@ -1,0 +1,160 @@
+.details-page {
+  max-width: 1040px;
+  min-height: calc(100vh - 174px);
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+  color: #777b89;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.back-link:hover {
+  color: #5b52e8;
+}
+
+.details-card {
+  overflow: hidden;
+  border: 1px solid #eeece9;
+  border-radius: 18px;
+  background: white;
+}
+
+.details-image {
+  position: relative;
+  height: 350px;
+  background: #e9e7f8;
+}
+
+.details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-image span {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  background: white;
+  color: #5b52e8;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.details-copy {
+  padding: 2rem 2.2rem 2.3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: #77758e;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.07em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.meta p {
+  margin: 0;
+  color: #666b7b;
+  font-size: 0.86rem;
+}
+
+.meta span {
+  margin-right: 0.3rem;
+  color: #5b52e8;
+}
+
+.description {
+  max-width: 720px;
+  color: #777b89;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.favorite-action {
+  margin-top: 0.65rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 9px;
+  background: #5b52e8;
+  color: white;
+  font-weight: 700;
+}
+
+.favorite-action.selected {
+  background: #f0edff;
+  color: #5b52e8;
+}
+
+.not-found {
+  display: grid;
+  min-height: 430px;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.not-found-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 1.2rem;
+  place-items: center;
+  border-radius: 18px;
+  background: #f0effb;
+  color: #5b52e8;
+  font-family: Manrope, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.not-found h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.not-found > p:not(.eyebrow) {
+  color: #777b89;
+}
+
+.not-found a {
+  margin-top: 0.7rem;
+  color: #5b52e8;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .details-page {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .details-image {
+    height: 230px;
+  }
+
+  .details-copy {
+    padding: 1.5rem 1.25rem 1.8rem;
+  }
+}

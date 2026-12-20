@@ -1,0 +1,38 @@
+<section class="details-page">
+  @if (event(); as item) {
+    <a class="back-link" routerLink="/events"><span aria-hidden="true">←</span> Tous les événements</a>
+    <article class="details-card">
+      <div class="details-image">
+        <img [src]="item.imageUrl" [alt]="item.title" />
+        <span>{{ item.category }}</span>
+      </div>
+      <div class="details-copy">
+        <p class="eyebrow">LE RENDEZ-VOUS À NE PAS MANQUER</p>
+        <h1>{{ item.title }}</h1>
+        <div class="meta">
+          <p><span aria-hidden="true">◷</span> {{ item.date | date: 'EEEE d MMMM yyyy · HH:mm' : undefined : 'fr-FR' }}</p>
+          <p><span aria-hidden="true">⌖</span> {{ item.place }}</p>
+          <p><span aria-hidden="true">€</span> {{ item.price === 0 ? 'Gratuit' : (item.price | currency: 'EUR') }}</p>
+        </div>
+        <p class="description">{{ item.description }}</p>
+        <button
+          type="button"
+          class="favorite-action"
+          [class.selected]="favorites.isFavorite(item.id)"
+          [attr.aria-pressed]="favorites.isFavorite(item.id)"
+          (click)="favorites.toggle(item.id)"
+        >
+          {{ favorites.isFavorite(item.id) ? '♥  Retirer des favoris' : '♡  Ajouter aux favoris' }}
+        </button>
+      </div>
+    </article>
+  } @else {
+    <div class="not-found">
+      <span class="not-found-icon">?</span>
+      <p class="eyebrow">OUUPS, CE RENDEZ-VOUS EST INTROUVABLE</p>
+      <h1>Cet événement n’existe pas.</h1>
+      <p>Vérifiez le lien ou retournez découvrir les événements à venir.</p>
+      <a routerLink="/events">Retour au catalogue <span aria-hidden="true">→</span></a>
+    </div>
+  }
+</section>

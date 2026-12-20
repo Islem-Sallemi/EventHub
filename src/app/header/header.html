@@ -1,0 +1,15 @@
+<header class="topbar">
+  <a class="brand" routerLink="/events" aria-label="EventHub, accueil">
+    <span class="brand-mark">e</span>
+    <span>event<span class="brand-light">hub</span></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Découvrir
+    </a>
+    <a routerLink="/about" routerLinkActive="active">À propos</a>
+  </nav>
+  <a class="header-cta" routerLink="/events">
+    Explorer les événements <span aria-hidden="true">↗</span>
+  </a>
+</header>

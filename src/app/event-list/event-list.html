@@ -1,0 +1,61 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> LE CALENDRIER ÉTUDIANT</p>
+      <h1>Des moments<br />qui <span>rassemblent.</span></h1>
+      <p class="hero-description">
+        Ateliers, idées, rencontres : trouvez l’événement qui rendra votre campus inoubliable.
+      </p>
+      <a class="hero-link" href="#events">Trouver mon prochain événement <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-card">
+        <span class="art-sparkle">✳</span>
+        <span class="art-label">ON SE RETROUVE ?</span>
+        <span class="art-message">La suite<br />s’écrit ensemble.</span>
+        <span class="art-date">CAMPUS · 2027</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><strong>{{ events.length }}</strong><span>rendez-vous à venir</span></div>
+      <div class="stat-divider"></div>
+      <div><strong>{{ favorites.favoriteIds().length }}</strong><span>dans vos favoris</span></div>
+      <a routerLink="/about">L’esprit EventHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="events-section" id="events">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">FAITES DE LA PLACE AU NOUVEAU</p>
+      <h2>À l’affiche <span>pour vous</span></h2>
+    </div>
+    <span class="event-count">{{ filteredEvents().length }} événements</span>
+  </div>
+
+  <div class="filters" aria-label="Filtrer par catégorie">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectedCategory.set(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="event-grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="favorites.isFavorite(event.id)"
+        (favoriteToggled)="toggleFavorite($event)"
+      />
+    } @empty {
+      <p class="empty-state">Aucun événement disponible dans cette catégorie pour le moment.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<article class="event-card">
+  <a class="image-link" [routerLink]="['/events', event().id]" [attr.aria-label]="'Découvrir ' + event().title">
+    <img [src]="event().imageUrl" [alt]="event().title" loading="lazy" />
+    <span class="category-tag">{{ event().category | uppercase }}</span>
+  </a>
+  <div class="card-content">
+    <div class="date-line">
+      <span class="date-icon" aria-hidden="true">◷</span>
+      {{ event().date | date: 'EEEE d MMMM · HH:mm' : undefined : 'fr-FR' }}
+    </div>
+    <h3>{{ event().title }}</h3>
+    <p class="location"><span aria-hidden="true">⌖</span> {{ event().place }}</p>
+    <div class="card-bottom">
+      <span class="price">{{ event().price === 0 ? 'Gratuit' : (event().price | currency: 'EUR') }}</span>
+      <button
+        class="favorite-button"
+        type="button"
+        [class.selected]="isFavorite()"
+        [attr.aria-pressed]="isFavorite()"
+        [attr.aria-label]="(isFavorite() ? 'Retirer ' : 'Ajouter ') + event().title + ' des favoris'"
+        (click)="favoriteToggled.emit(event().id)"
+      >
+        <span aria-hidden="true">{{ isFavorite() ? '♥' : '♡' }}</span>
+        {{ isFavorite() ? 'Enregistré' : 'Favori' }}
+      </button>
+    </div>
+    <a class="details-link" [routerLink]="['/events', event().id]">
+      Voir les détails <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>
